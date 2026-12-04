@@ -1,0 +1,6 @@
+# Copia este archivo a terraform.tfvars (terraform.tfvars NO se sube a Git)
+apellido    = "herrera"
+alumno      = "herrera-saavedra-gian-carlos"
+github_repo = "TU-USUARIO-GITHUB/andes-eks-herrera"   # cambia solo TU-USUARIO-GITHUB
+# node_instance_types = ["t3.small"]   # alternativa elegible en capa gratuita
+# create_github_oidc_provider = false  # si tu cuenta ya tiene el OIDC de GitHub

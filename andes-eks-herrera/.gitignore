@@ -1,0 +1,16 @@
+# Terraform: NUNCA subir estado ni variables locales
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!terraform.tfvars.example
+crash.log
+.terraform.lock.hcl.bak
+# Secretos y credenciales
+*.pem
+*.key
+.env
+secret.yaml
+**/secret-real*.yaml
+# Node
+node_modules/

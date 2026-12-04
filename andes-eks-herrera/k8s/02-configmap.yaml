@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-config
+  namespace: andes-prod
+data:
+  DB_HOST: "db"          # Service headless del StatefulSet
+  DB_PORT: "5432"
+  DB_NAME: "andes"
+  NODE_ENV: "production"

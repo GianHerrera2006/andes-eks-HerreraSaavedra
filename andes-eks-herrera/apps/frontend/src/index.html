@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andes Market</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🏔️ Andes Market</h1>
+    <p>Catálogo en línea · corriendo en Amazon EKS</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Agregar producto</h2>
+      <div class="row">
+        <input id="name" placeholder="Nombre (ej. Poncho de alpaca)">
+        <input id="price" type="number" step="0.01" placeholder="Precio S/">
+        <button id="add">Guardar</button>
+      </div>
+      <p id="msg"></p>
+    </section>
+    <section class="card">
+      <h2>Productos <small id="ver"></small></h2>
+      <ul id="list"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Arial, sans-serif" font-size="13">
+  <rect width="1000" height="640" fill="#ffffff"/>
+  <text x="500" y="26" text-anchor="middle" font-size="18" font-weight="bold">Andes Market · Arquitectura en AWS (us-east-1)</text>
+
+  <rect x="20" y="100" width="130" height="50" rx="8" fill="#eef" stroke="#447"/>
+  <text x="85" y="130" text-anchor="middle">Usuarios / Internet</text>
+
+  <rect x="170" y="45" width="810" height="580" rx="10" fill="#fafafa" stroke="#232f3e" stroke-width="2"/>
+  <text x="180" y="65" font-weight="bold">VPC 10.0.0.0/16</text>
+
+  <!-- AZ A -->
+  <rect x="185" y="75" width="395" height="540" rx="8" fill="none" stroke="#888" stroke-dasharray="5"/>
+  <text x="195" y="92" fill="#555">Zona de disponibilidad A</text>
+  <!-- AZ B -->
+  <rect x="590" y="75" width="380" height="540" rx="8" fill="none" stroke="#888" stroke-dasharray="5"/>
+  <text x="600" y="92" fill="#555">Zona de disponibilidad B</text>
+
+  <!-- public subnets -->
+  <rect x="195" y="105" width="375" height="115" rx="6" fill="#e6f4ea" stroke="#2e7d32"/>
+  <text x="205" y="124" fill="#2e7d32" font-weight="bold">Subred pública 10.0.0.0/24</text>
+  <rect x="600" y="105" width="360" height="115" rx="6" fill="#e6f4ea" stroke="#2e7d32"/>
+  <text x="610" y="124" fill="#2e7d32" font-weight="bold">Subred pública 10.0.1.0/24</text>
+  <rect x="215" y="140" width="150" height="60" rx="6" fill="#fff" stroke="#e65100"/>
+  <text x="290" y="165" text-anchor="middle">ALB (Ingress)</text>
+  <text x="290" y="183" text-anchor="middle" font-size="11">/ → frontend · /api → api</text>
+  <rect x="395" y="140" width="150" height="60" rx="6" fill="#fff" stroke="#e65100"/>
+  <text x="470" y="175" text-anchor="middle">NAT Gateway (único)</text>
+  <rect x="620" y="140" width="150" height="60" rx="6" fill="#fff" stroke="#e65100"/>
+  <text x="695" y="175" text-anchor="middle">ALB (2.ª AZ)</text>
+
+  <!-- private subnets -->
+  <rect x="195" y="260" width="375" height="270" rx="6" fill="#e8f0fe" stroke="#1a56c4"/>
+  <text x="205" y="279" fill="#1a56c4" font-weight="bold">Subred privada 10.0.10.0/24 · nodo 1</text>
+  <rect x="600" y="260" width="360" height="270" rx="6" fill="#e8f0fe" stroke="#1a56c4"/>
+  <text x="610" y="279" fill="#1a56c4" font-weight="bold">Subred privada 10.0.11.0/24 · nodo 2</text>
+
+  <rect x="215" y="295" width="150" height="55" rx="6" fill="#fff" stroke="#333"/>
+  <text x="290" y="318" text-anchor="middle">pod frontend</text><text x="290" y="336" text-anchor="middle" font-size="11">nginx :8080</text>
+  <rect x="385" y="295" width="165" height="55" rx="6" fill="#fff" stroke="#333"/>
+  <text x="467" y="318" text-anchor="middle">pod api</text><text x="467" y="336" text-anchor="middle" font-size="11">Node.js :3000 (HPA 2-6)</text>
+  <rect x="215" y="370" width="150" height="55" rx="6" fill="#fff" stroke="#333"/>
+  <text x="290" y="393" text-anchor="middle">pod db-0</text><text x="290" y="411" text-anchor="middle" font-size="11">StatefulSet PostgreSQL</text>
+  <rect x="385" y="370" width="165" height="55" rx="6" fill="#fff" stroke="#333"/>
+  <text x="467" y="393" text-anchor="middle">EBS gp3 5 Gi</text><text x="467" y="411" text-anchor="middle" font-size="11">PVC data-db-0</text>
+  <rect x="215" y="445" width="335" height="65" rx="6" fill="#fff" stroke="#333"/>
+  <text x="382" y="468" text-anchor="middle">kube-system</text>
+  <text x="382" y="487" text-anchor="middle" font-size="11">LB Controller · metrics-server · EBS CSI · CloudWatch agent</text>
+
+  <rect x="620" y="295" width="150" height="55" rx="6" fill="#fff" stroke="#333"/>
+  <text x="695" y="318" text-anchor="middle">pod frontend</text><text x="695" y="336" text-anchor="middle" font-size="11">nginx :8080</text>
+  <rect x="790" y="295" width="150" height="55" rx="6" fill="#fff" stroke="#333"/>
+  <text x="865" y="318" text-anchor="middle">pod api</text><text x="865" y="336" text-anchor="middle" font-size="11">Node.js :3000</text>
+  <text x="780" y="400" text-anchor="middle" font-size="12">Managed node group: 2 nodos (mín 1 · máx 3)</text>
+  <text x="780" y="420" text-anchor="middle" font-size="12">Namespace andes-prod</text>
+
+  <!-- Servicios AWS -->
+  <rect x="185" y="545" width="780" height="60" rx="6" fill="#fff8e1" stroke="#b28704"/>
+  <text x="200" y="568" font-weight="bold">Servicios AWS</text>
+  <text x="200" y="590" font-size="12">EKS (plano de control, OIDC/IRSA) · ECR (andes-api, andes-frontend) · IAM (OIDC GitHub) · CloudWatch (Container Insights)</text>
+
+  <!-- GitHub -->
+  <rect x="20" y="300" width="130" height="70" rx="8" fill="#eee" stroke="#333"/>
+  <text x="85" y="330" text-anchor="middle">GitHub Actions</text>
+  <text x="85" y="350" text-anchor="middle" font-size="11">build → ECR → deploy</text>
+  <text x="85" y="365" text-anchor="middle" font-size="11">(OIDC, sin llaves)</text>
+
+  <!-- arrows -->
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+  <line x1="150" y1="125" x2="215" y2="165" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="290" y1="200" x2="290" y2="295" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="320" y1="200" x2="467" y2="295" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="467" y1="350" x2="330" y2="372" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="365" y1="397" x2="385" y2="397" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="150" y1="335" x2="185" y2="575" stroke="#333" stroke-dasharray="4" stroke-width="1.2" marker-end="url(#a)"/>
+  <line x1="470" y1="200" x2="470" y2="262" stroke="#999" stroke-dasharray="3" stroke-width="1.2" marker-end="url(#a)"/>
+  <text x="478" y="245" font-size="11" fill="#666">salida a Internet</text>
+</svg>
